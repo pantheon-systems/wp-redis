@@ -63,10 +63,9 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Validate fixture version
-        uses: jazzsequence/action-validate-plugin-version@399a44121bf9c1a3cd75c8b34f1a6e610d1a1225 # v2.0.3
+        uses: pantheon-systems/plugin-release-actions/validate-fixture-version@c4a1a8aac520bf6682efee843cd0f8fda8442793 # main
         with:
-          branch: ${{ github.head_ref }}
-          dry-run: 'true'
+          terminus_site: ${{ env.TERMINUS_SITE }}
 
       # Prepares the environment for Behat tests.
       - name: Prepare Behat tests
