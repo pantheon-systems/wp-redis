@@ -22,11 +22,11 @@ set -x
 ###
 # Delete the environment used for this test run.
 ###
-if ! terminus env:info $SITE_ENV > /dev/null 2>&1; then
+if ! terminus env:info "$SITE_ENV" > /dev/null 2>&1; then
 	echo "Environment $SITE_ENV does not exist; nothing to clean up."
 	exit 0
 fi
 
-if ! terminus multidev:delete $SITE_ENV --delete-branch --yes; then
+if ! terminus multidev:delete "$SITE_ENV" --delete-branch --yes; then
 	echo "::warning::Failed to delete multidev $SITE_ENV. Check the environment in the Pantheon dashboard: https://dashboard.pantheon.io/sites/${TERMINUS_SITE}#${TERMINUS_ENV}/code"
 fi
