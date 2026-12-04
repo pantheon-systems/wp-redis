@@ -40,7 +40,7 @@ jobs:
         COMPOSER_AUTH: '{"github-oauth": {}}'
       run: |
         rm -f ~/.composer/auth.json
-        wp package install wp-cli/dist-archive-command:v3.1.0
+        wp package install wp-cli/dist-archive-command:v3.2.3
         wp dist-archive . --plugin-dirname=wp-redis --filename-format=wp-redis-dist
         unzip ../wp-redis-dist.zip
 
