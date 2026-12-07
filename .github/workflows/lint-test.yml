@@ -37,7 +37,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pantheon-systems/phpcompatibility-action@bd72eb001d4fb9817c9d6e1a157a71e287f3ff80 # dev 2023-10-04T16:54:18Z
+      - uses: pantheon-systems/phpcompatibility-action@a8333d6076d0defdc8750b7ab496723ca62947bb # main 2026-10-22
         with:
           paths: ${{ github.workspace }}/*.php
           test-versions: 8.0-

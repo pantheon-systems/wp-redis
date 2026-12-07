@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Setup PHP 8.4
       uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
       with:
@@ -40,7 +40,7 @@ jobs:
         COMPOSER_AUTH: '{"github-oauth": {}}'
       run: |
         rm -f ~/.composer/auth.json
-        wp package install wp-cli/dist-archive-command:v3.1.0
+        wp package install wp-cli/dist-archive-command:v3.2.3
         wp dist-archive . --plugin-dirname=wp-redis --filename-format=wp-redis-dist
         unzip ../wp-redis-dist.zip
 
