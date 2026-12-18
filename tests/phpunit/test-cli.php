@@ -198,8 +198,12 @@ class WP_Redis_CLI_Test extends WP_UnitTestCase {
 	 * `wp redis info --reset` resets the Redis stats.
 	 */
 	public function test_info_reset() {
+		global $wp_object_cache;
 		$this->require_redis();
-		$this->markTestSkipped( 'Bug: Redis 6.2 and later refuse CONFIG RESETSTAT inside EVAL, so --reset always fails.' );
+
+		$wp_object_cache->redis->set( 'wp-redis-cli-test', 'value' );
+		$wp_object_cache->redis->get( 'wp-redis-cli-test' );
+		$this->assertGreaterThan( 0, $wp_object_cache->redis->info( 'stats' )['keyspace_hits'] );
 
 		$this->run_command(
 			'info',
@@ -210,6 +214,7 @@ class WP_Redis_CLI_Test extends WP_UnitTestCase {
 		);
 
 		$this->assertStringContainsString( 'Success: Redis stats reset.', $this->logger->stdout );
+		$this->assertEquals( 0, $wp_object_cache->redis->info( 'stats' )['keyspace_hits'] );
 	}
 
 	/**
