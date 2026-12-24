@@ -56,6 +56,11 @@ class WP_Redis_CLI_Command {
 	 * [--format=<format>]
 	 * : Render the results in a particular format.
 	 *
+	 * ## EXAMPLES
+	 *
+	 *     # Debug the object cache for a specific URL.
+	 *     $ wp redis debug --url=https://example.com/sample-page/
+	 *
 	 * @when before_wp_load
 	 */
 	public function debug( $_, $assoc_args ) {

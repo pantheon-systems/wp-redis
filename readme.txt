@@ -108,6 +108,7 @@ Please report security bugs found in the source code of the WP Redis plugin thro
 
 = 1.4.8-dev =
 * PHP 8.5 compatibility [[#551](https://github.com/pantheon-systems/wp-redis/pull/551)]
+* Remove the unused `--url` option from `wp redis debug`, which collides with WP-CLI's global `--url` and warns on WP-CLI 3.0+ [[#601](https://github.com/pantheon-systems/wp-redis/pull/601)] (props @TurkishTM)
 
 = 1.4.7 (December 2, 2025) =
 * WordPress 6.9 compatibility [[#524](https://github.com/pantheon-systems/wp-redis/pull/524)]
