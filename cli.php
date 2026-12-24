@@ -53,11 +53,13 @@ class WP_Redis_CLI_Command {
 	 *
 	 * ## OPTIONS
 	 *
-	 * [--url=<url>]
-	 * : Execute a request against a specified URL. Defaults to home_url( '/' ).
-	 *
 	 * [--format=<format>]
 	 * : Render the results in a particular format.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     # Debug the object cache for a specific URL.
+	 *     $ wp redis debug --url=https://example.com/sample-page/
 	 *
 	 * @when before_wp_load
 	 */
