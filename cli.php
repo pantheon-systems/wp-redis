@@ -53,9 +53,6 @@ class WP_Redis_CLI_Command {
 	 *
 	 * ## OPTIONS
 	 *
-	 * [--url=<url>]
-	 * : Execute a request against a specified URL. Defaults to home_url( '/' ).
-	 *
 	 * [--format=<format>]
 	 * : Render the results in a particular format.
 	 *
