@@ -30,10 +30,10 @@ class WP_Redis_CLI_Enable_Test extends WP_Redis_CLI_TestCase {
 	 */
 	public function data_relative_path() {
 		return [
-			'plugin in wp-content'          => [ '/srv/wp-content/object-cache.php', '/srv/wp-content/plugins/wp-redis/object-cache.php', './plugins/wp-redis/object-cache.php' ],
-			'mu-plugin'                     => [ '/srv/wp-content/object-cache.php', '/srv/wp-content/mu-plugins/wp-redis/object-cache.php', './mu-plugins/wp-redis/object-cache.php' ],
-			'plugin outside wp-content'     => [ '/srv/web/wp-content/object-cache.php', '/srv/vendor/wp-redis/object-cache.php', '../../vendor/wp-redis/object-cache.php' ],
-			'Windows paths'                 => [ 'C:\\srv\\wp-content\\object-cache.php', 'C:\\srv\\wp-content\\plugins\\wp-redis\\object-cache.php', './plugins/wp-redis/object-cache.php' ],
+			'plugin in wp-content'      => [ '/srv/wp-content/object-cache.php', '/srv/wp-content/plugins/wp-redis/object-cache.php', './plugins/wp-redis/object-cache.php' ],
+			'mu-plugin'                 => [ '/srv/wp-content/object-cache.php', '/srv/wp-content/mu-plugins/wp-redis/object-cache.php', './mu-plugins/wp-redis/object-cache.php' ],
+			'plugin outside wp-content' => [ '/srv/web/wp-content/object-cache.php', '/srv/vendor/wp-redis/object-cache.php', '../../vendor/wp-redis/object-cache.php' ],
+			'Windows paths'             => [ 'C:\\srv\\wp-content\\object-cache.php', 'C:\\srv\\wp-content\\plugins\\wp-redis\\object-cache.php', './plugins/wp-redis/object-cache.php' ],
 		];
 	}
 
