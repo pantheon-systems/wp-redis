@@ -16,4 +16,4 @@ jobs:
         with:
           fetch-depth: 0
       - name: Validate Plugin Version
-        uses: jazzsequence/action-validate-plugin-version@399a44121bf9c1a3cd75c8b34f1a6e610d1a1225 # v2.0.3
+        uses: jazzsequence/action-validate-plugin-version@69cc8e8c25e5a4df2cfeac602c4739211df0b986 # v2.0.4
