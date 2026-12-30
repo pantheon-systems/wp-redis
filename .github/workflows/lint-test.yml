@@ -43,12 +43,18 @@ jobs:
           test-versions: 8.0-
   test:
     needs: lint
-    name: Test
+    name: Test (${{ matrix.php_version }}, ${{ matrix.redis_enabled }}${{ matrix.wp_cli && format(', WP-CLI {0}', matrix.wp_cli) }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
         php_version: [7.4, 8.2, 8.3, 8.4, 8.5]
         redis_enabled: [true, false]
+        # Empty: the version in composer.lock (3.x).
+        wp_cli: ['']
+        include:
+          - php_version: 8.4
+            redis_enabled: true
+            wp_cli: '2.12'
     services:
       mariadb:
         image: mariadb:${{ (matrix.php_version == '7.4') && '10.5' || '10.6' }}
@@ -88,6 +94,11 @@ jobs:
             composer update
           fi
           composer install
+      - name: Install WP-CLI ${{ matrix.wp_cli }}
+        if: matrix.wp_cli != ''
+        run: |
+          composer require --dev "wp-cli/wp-cli:~${{ matrix.wp_cli }}.0" --with-all-dependencies
+          composer show wp-cli/wp-cli | grep versions
       - name: Install SVN if needed
         run: |
           if ! command -v svn &> /dev/null; then
