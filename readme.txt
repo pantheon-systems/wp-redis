@@ -107,6 +107,7 @@ Please report security bugs found in the source code of the WP Redis plugin thro
 == Changelog ==
 
 = 1.4.8-dev =
+* Fix `wp redis info --reset`, which failed on every supported Redis version [[#597](https://github.com/pantheon-systems/wp-redis/pull/597)]
 * PHP 8.5 compatibility [[#551](https://github.com/pantheon-systems/wp-redis/pull/551)]
 * Remove the unused `--url` option from `wp redis debug`, which collides with WP-CLI's global `--url` and warns on WP-CLI 3.0+ [[#601](https://github.com/pantheon-systems/wp-redis/pull/601)] (props @TurkishTM)
 * Fix PHP warning when the Redis host starts with `tls://`, `redis://` or `rediss://` [[#466](https://github.com/pantheon-systems/wp-redis/pull/466)] (props @EarthlingDavey)
