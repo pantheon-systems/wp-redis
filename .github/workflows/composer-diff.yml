@@ -18,7 +18,7 @@ jobs:
       - name: Generate composer diff
         id: composer_diff
         uses: IonBazan/composer-diff-action@c5f5fe80e7ac2e5cd8108b32ed88a910d6639b35 # v2.1.0
-      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         if: ${{ steps.composer_diff.outputs.composer_diff_exit_code != 0 }}
         with:
           header: composer-diff
