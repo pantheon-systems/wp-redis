@@ -88,6 +88,23 @@ class CacheTest extends WP_UnitTestCase {
 		$this->assertEquals( $expected, $actual );
 	}
 
+	/**
+	 * A host with a protocol is never a socket path; checking it as a file raises a PHP warning.
+	 *
+	 * @dataProvider data_hosts_with_protocol
+	 *
+	 * @param string $host Redis host.
+	 */
+	public function test_host_with_protocol_raises_no_warning( $host ) {
+		$actual = $this->cache->build_client_parameters( [ 'host' => $host ] );
+		$this->assertSame( $host, $actual['host'] );
+		$this->assertSame( 6379, $actual['port'] );
+	}
+
+	public function data_hosts_with_protocol() {
+		return [ [ 'tls://127.0.0.1' ], [ 'redis://127.0.0.1' ], [ 'rediss://127.0.0.1' ] ];
+	}
+
 	public function test_redis_connected() {
 		if ( ! class_exists( 'Redis' ) ) {
 			$this->markTestSkipped( 'PHPRedis extension not available.' );
